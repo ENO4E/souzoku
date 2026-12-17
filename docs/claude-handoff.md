@@ -74,6 +74,13 @@
 - ヘッドレス Chromium は `/opt/pw-browsers/chromium_headless_shell-*/chrome-linux/headless_shell`（Playwright の npm は入っていない）。画像は `--screenshot --window-size=1280,670`。ページの動作確認は `python3 -m http.server` で dist を配信し、`--virtual-time-budget=20000 --dump-dom` で DOM を見る（`--timeout` では描画前に dump される。別 URL にコピーして試すとルーターが別ページを描くので、必ず実際のパスで。検査用スクリプトを差し込むときは元ファイルを退避して戻す）。UI 操作の検証は `--remote-debugging-port` ＋ Node の WebSocket で CDP を叩く（`Runtime.evaluate`。React の入力はネイティブの setter で値を入れて input/change イベントを飛ばす）
 - 日本語フォントは IPA ゴシックのみ（Noto CJK なし）
 
+## サーバーが止まったとき（2026-12 お名前.com の全停止の記録）
+
+- 2026-12-13〜18、GMO の不正アクセス検知でお名前.com レンタルサーバーが全停止。再開時は 12/12 19:50 より前のバックアップで戻されたため、サイトは古い dist のまま表示された（コラム一覧の先頭が 12/11）
+- 最新に戻す方法：main に push があれば Webhook でサーバーが main の dist/ を取り込み直す。手早くは GitHub の Settings → Webhooks → Recent Deliveries で最新を Redeliver（この環境の gh api では hooks は 403 で触れない）。PR をマージして main を更新しても同じ
+- 確認：`curl -s https://kakuyasu-souzokuzei.com/articles/ | grep -o '<time[^>]*>[^<]*</time>' | head -3` で一覧の先頭の日付を見る（このセッションの環境に kakuyasu-souzokuzei.com を通信先として追加済み）
+- Google 広告は「連携シート」（運営者の Google ドライブ）経由。スクリプトの 2026-12-17 版はサイト監視で広告を自動停止・再開できる（Google 広告への貼り替えは運営者側の作業）
+
 ## 進行中・保留
 
 - 磯野家の手描き風イラスト（デジタル感を嫌う）：未完。**HP のコラム・画像はまだ載せない**（運営者の指示）
