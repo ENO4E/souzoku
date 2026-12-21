@@ -46,7 +46,7 @@ const areaServed = [
   ...prefectures.map((p) => ({ '@type': 'State', name: p.name })),
   ...prefectures.flatMap((p) => p.focus.map((c) => ({ '@type': 'City', name: c }))),
   { '@type': 'City', name: '京都市' },
-]
+].filter((a, i, list) => list.findIndex((b) => b['@type'] === a['@type'] && b.name === a.name) === i)
 
 /** 事務所（全ページ共通） */
 export const organizationLd = {
@@ -77,8 +77,11 @@ export const organizationLd = {
     streetAddress: '東天満2丁目9番4号 5階',
     addressCountry: 'JP',
   },
+  // 地図での場所（Google マップの検索リンク）と、運営している公式の発信先（note）
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} 大阪市北区東天満2丁目9番4号`)}`,
+  sameAs: ['https://note.com/kakuyasu_souzoku'],
   areaServed,
-  knowsAbout: ['相続税申告', '相続税の計算', '土地の相続税評価（路線価）', '非上場株式の評価', '書面添付制度', '配偶者の税額軽減'],
+  knowsAbout: ['相続税申告', '相続税の計算', '土地の相続税評価（路線価）', '非上場株式の評価', '書面添付制度', '配偶者の税額軽減', '相続の無料相談', '遺産分割の相談', '相続登記の段取り', '相続した不動産の売却', '生前対策・不動産の相続対策'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: '相続税申告 基本報酬',

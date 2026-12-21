@@ -269,6 +269,9 @@ written.push(`/area/<slug>/（${areas.length}市区町村）`)
 {
   const feeLines = baseFees.map((f) => `- 遺産総額${f.range}：${f.tax ? f.tax.replace(/[（）]/g, '').replace('税込 ', '') + '（税込）' : f.fee}`)
   const extraLines = extraFees.map((f) => `- ${f.item}：${f.fee}${f.tax ? ` ${f.tax}` : ''}`)
+  // 市のページの description（検索結果の説明文。順位のため変えない）には、やめた「ご自宅への訪問」が残っている。
+  // AI が誤って案内しないよう、llms.txt に載せるときだけ今の相談方法に置き換える
+  const llmsDesc = (d) => d.replace(/来所・オンライン・ご自宅への訪問に対応します/g, '南森町の事務所への来所・オンライン面談・お電話でご相談いただけます')
   const llms = [
     `# ${site.name}（運営：${site.company}）`,
     '',
@@ -277,7 +280,12 @@ written.push(`/area/<slug>/（${areas.length}市区町村）`)
     `- 運営：${site.company}（${site.license}）`,
     `- 所在地：${site.address}`,
     `- 電話：${site.tel}（受付：${site.hours}。土日の面談は事前予約制）`,
+    `- 最寄駅：Osaka Metro 谷町線・堺筋線「南森町」駅、JR東西線「大阪天満宮」駅から徒歩1分（梅田から1駅）`,
     `- 対応地域：大阪府・兵庫県・京都府の全域`,
+    `- 実績：相続税申告は${RECORD}、ご相談は累計1,000件超（特に不動産の活用のご相談が多い）`,
+    `- 相談の方法：南森町の事務所への来所、オンライン面談、お電話。ご自宅への訪問は行っていません`,
+    `- ワンストップ：相続税の申告だけでなく、遺産分割・相続登記・不動産の売却も、提携の弁護士・司法書士と同じ窓口で進めます（無料相談ひとつで段取りできます）`,
+    `- 申告の品質：書面添付制度（税理士法33条の2）に対応し、税務署に指摘されにくい申告を行います`,
     `- ${LOWEST_NOTE.replace(/^※/, '')}`,
     '',
     '## 相続税申告の基本報酬（税込）',
@@ -293,7 +301,7 @@ written.push(`/area/<slug>/（${areas.length}市区町村）`)
     `一覧：[地域から探す](${ORIGIN}${areaHubPage.path})`,
     ...regions.flatMap((r) => ['', `### ${r.name}（${r.pref}）`, '', ...r.cities.map((c) => {
       const a = areas.find((x) => x.path === c.path)
-      return `- [${c.city}の相続税申告](${ORIGIN}${c.path})：${a.description}`
+      return `- [${c.city}の相続税申告](${ORIGIN}${c.path})：${llmsDesc(a.description)}`
     })]),
     '',
     '## 主なページ',
